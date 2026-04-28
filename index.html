@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Premium Timepieces</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CHRONOS</div>
+        <ul class="nav-links">
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Heritage</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Precision in Every Second.</h1>
+            <p>Explore our 2026 Midnight Collection.</p>
+            <a href="#collection" class="btn">Shop Collection</a>
+        </div>
+    </header>
+
+    <section id="collection" class="products">
+    <h2>Our Collections</h2>
+    
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSelection('all')">All</button>
+        <button class="filter-btn" onclick="filterSelection('children')">Children</button>
+        <button class="filter-btn" onclick="filterSelection('teens')">Teens</button>
+        <button class="filter-btn" onclick="filterSelection('adults')">Adults</button>
+    </div>
+
+    <div class="grid" id="productGrid">
+        <div class="card adults">
+            <div class="product-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&q=80&w=800" alt="Gold Adult Watch">
+            </div>
+            <div class="category-label">Adults</div>
+            <h3>The Golden Heritage</h3>
+            <p>Luxury Edition | 40mm</p>
+            <span class="price">$1,450</span>
+        </div>
+
+        <div class="card teens">
+            <div class="product-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800" alt="Sporty Teen Watch">
+            </div>
+            <div class="category-label">Teens</div>
+            <h3>Active Chrono</h3>
+            <p>Water Resistant | 38mm</p>
+            <span class="price">$180</span>
+        </div>
+
+        <div class="card children">
+            <div class="product-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1619134778706-7015533a6150?auto=format&fit=crop&q=80&w=800" alt="Colorful Child Watch">
+            </div>
+            <div class="category-label">Children</div>
+            <h3>Junior Explorer</h3>
+            <p>Durable Silicone | 32mm</p>
+            <span class="price">$65</span>
+        </div>
+    </div>
+</section>
+<script>
+    function filterSelection(category) {
+        const cards = document.getElementsByClassName("card");
+        const buttons = document.getElementsByClassName("filter-btn");
+
+        // Update active button state
+        for (let btn of buttons) {
+            btn.classList.remove("active");
+            if (btn.innerText.toLowerCase() === category) {
+                btn.classList.add("active");
+            }
+        }
+
+        // Show/Hide cards
+        for (let card of cards) {
+            if (category === 'all') {
+                card.classList.remove("hide");
+            } else {
+                if (card.classList.contains(category)) {
+                    card.classList.remove("hide");
+                } else {
+                    card.classList.add("hide");
+                }
+            }
+        }
+    }
+</script>
+</body>
+</html>
